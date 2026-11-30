@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="foxed-manuscript">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slate &amp; Signal — Adwaith</title>
+  <style>
+    /* =========================================================================
+       1. BUILT-IN COLOR THEMES
+       Available themes: "slate-light", "slate-dark", "aether-forest", "parchment", "foxed-manuscript"
+       ========================================================================= */
+    :root,
+    html[data-theme="slate-light"] {
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --surface-hover: #ebf1f3;
+      --border: #d7e1e5;
+      --text: #142126;
+      --muted: #53666e;
+      --accent: #0f6b73;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(15, 107, 115, 0.11);
+      --tag-copper: #b55d35;
+      --header-bg: rgba(244, 247, 248, 0.88);
+      --banner-grad: linear-gradient(135deg, #0d4b52 0%, #1b6b73 50%, #2c888f 100%);
+      --grid-line: rgba(15, 107, 115, 0.045);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="slate-dark"] {
+      --bg: #0f1619;
+      --surface: #172227;
+      --surface-hover: #1e2c33;
+      --border: #283840;
+      --text: #e8eff2;
+      --muted: #93a7b0;
+      --accent: #38b2bd;
+      --accent-text: #08181a;
+      --accent-soft: rgba(56, 178, 189, 0.15);
+      --tag-copper: #e08358;
+      --header-bg: rgba(15, 22, 25, 0.88);
+      --banner-grad: linear-gradient(135deg, #092429 0%, #11434a 55%, #195e66 100%);
+      --grid-line: rgba(56, 178, 189, 0.04);
+    }
+
+    html[data-theme="aether-forest"] {
+      --bg: #0c120e;
+      --surface: #152019;
+      --surface-hover: #1c2a21;
+      --border: #283b2e;
+      --text: #e6ede8;
+      --muted: #93a89a;
+      --accent: #7ed99b;
+      --accent-text: #09170e;
+      --accent-soft: rgba(126, 217, 155, 0.14);
+      --tag-copper: #e2b86b;
+      --header-bg: rgba(12, 18, 14, 0.88);
+      --banner-grad: linear-gradient(135deg, #0f2618 0%, #194229 55%, #245c3a 100%);
+      --grid-line: rgba(126, 217, 155, 0.045);
+    }
+
+    html[data-theme="parchment"] {
+      --bg: #f4f1ea;
+      --surface: #faf8f3;
+      --surface-hover: #ffffff;
+      --border: #d5cebe;
+      --text: #1e2620;
+      --muted: #58665b;
+      --accent: #256840;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(37, 104, 64, 0.1);
+      --tag-copper: #9e6b19;
+      --header-bg: rgba(244, 241, 234, 0.88);
+      --banner-grad: linear-gradient(135deg, #214d33 0%, #2f6b47 55%, #44875e 100%);
+      --grid-line: rgba(37, 104, 64, 0.05);
+    }
+
+/* 1. Aged Vellum & Burnt Umber */
+html[data-theme="aged-vellum"] {
+  --bg: #eadcc2;
+  --surface: #f4e9d3;
+  --surface-hover: #e2d1b2;
+  --border: #cbb48c;
+  --text: #2c1e12;
+  --muted: #695038;
+  --accent: #8b3e1b;
+  --accent-text: #fbf3e4;
+  --accent-soft: rgba(139, 62, 27, 0.14);
+  --tag-copper: #9e5816;
+  --header-bg: rgba(234, 220, 194, 0.9);
+  --banner-grad: linear-gradient(135deg, #4a220e 0%, #753718 55%, #9e4e24 100%);
+  --grid-line: rgba(110, 68, 34, 0.07);
+}
+
+/* 2. Foxed Manuscript & Sepia Ink */
+html[data-theme="foxed-manuscript"] {
+  --bg: #e3d2b3;
+  --surface: #efe2c8;
+  --surface-hover: #d8c4a0;
+  --border: #bfa376;
+  --text: #26190f;
+  --muted: #61472e;
+  --accent: #6e3b16;
+  --accent-text: #f7eedc;
+  --accent-soft: rgba(110, 59, 22, 0.15);
+  --tag-copper: #8c4a14;
+  --header-bg: rgba(227, 210, 179, 0.9);
+  --banner-grad: linear-gradient(135deg, #3b1e0a 0%, #5e3213 55%, #85481d 100%);
+  --grid-line: rgba(94, 54, 22, 0.08);
+}
+
+/* 3. Sun-Baked Papyrus & Ochre */
+html[data-theme="sun-papyrus"] {
+  --bg: #efe3c8;
+  --surface: #f8eed8;
+  --surface-hover: #e6d7b5;
+  --border: #d2bc93;
+  --text: #2b2013;
+  --muted: #6b573b;
+  --accent: #a35714;
+  --accent-text: #fdf7e9;
+  --accent-soft: rgba(163, 87, 20, 0.14);
+  --tag-copper: #7d3c18;
+  --header-bg: rgba(239, 227, 200, 0.9);
+  --banner-grad: linear-gradient(135deg, #592e09 0%, #874710 55%, #b56219 100%);
+  --grid-line: rgba(130, 82, 28, 0.065);
+}
+
+/* 4. Antique Ledger & Rust */
+html[data-theme="antique-ledger"] {
+  --bg: #e6d8c3;
+  --surface: #f2e7d5;
+  --surface-hover: #dccab0;
+  --border: #c2ab8a;
+  --text: #241b14;
+  --muted: #614e3d;
+  --accent: #963b22;
+  --accent-text: #fbf2e6;
+  --accent-soft: rgba(150, 59, 34, 0.14);
+  --tag-copper: #7a5219;
+  --header-bg: rgba(230, 216, 195, 0.9);
+  --banner-grad: linear-gradient(135deg, #4f1d10 0%, #7a2f1b 55%, #a34227 100%);
+  --grid-line: rgba(115, 65, 35, 0.07);
+}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-width: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR
+       ========================================================================= */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .brand-sigil {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-hover);
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       3. PAGE BANNER, PROFILE & LISSAJOUS CURVE DISPLAY
+       ========================================================================= */
+    .page-banner {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      border-radius: 0;
+      overflow: hidden;
+      background: var(--banner-grad);
+      border: none;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .page-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 35%,
+        var(--bg) 100%
+      );
+      pointer-events: none;
+    }
+
+    .banner-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .banner-caption {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    .hero-wrap {
+      padding-top: 0;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-badge {
+      position: relative;
+      margin-top: -36px;
+      margin-left: 8px;
+      margin-bottom: 20px;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 3px solid var(--bg);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--accent);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .avatar-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .status-line {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-wrap h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.5vw, 2.95rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-bio {
+      font-size: 1.03rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-hover);
+    }
+
+    /* Lissajous Harmonic Curve Card */
+    .lissajous-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lissajous-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mini-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .lissajous-stage {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      border: 1px dashed var(--border);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 72%);
+      perspective: 480px;
+    }
+
+    .lissajous-gimbal {
+      width: 140px;
+      height: 140px;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .lissajous-readout {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--tag-copper);
+      letter-spacing: 0.04em;
+    }
+
+    .lissajous-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* =========================================================================
+       4. PROJECTS GRID
+       ========================================================================= */
+    section {
+      padding: 50px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .project-crest-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .crest-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .project-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       5. BLOG LIST & FILTERS
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .post-item {
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+    }
+
+    .post-item:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .post-crest {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .post-item-text {
+      flex: 1;
+    }
+
+    .post-thumb {
+      width: 96px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .post-cat {
+      color: var(--tag-copper);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .post-item h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .post-item p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       6. FULL-SCREEN ARTICLE VIEW
+       ========================================================================= */
+    #articleView {
+      display: none;
+      padding: 40px 0 80px;
+    }
+
+    #articleView.active {
+      display: block;
+    }
+
+    #homeView.hidden {
+      display: none;
+    }
+
+    body.viewing-article .page-banner {
+      display: none;
+    }
+
+    .article-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .back-btn {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .article-container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .article-header-flex {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 12px 0 16px;
+    }
+
+    .article-crest-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4.2vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .article-lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-content p {
+      font-size: 1.05rem;
+      line-height: 1.78;
+      margin-bottom: 20px;
+    }
+
+    .article-content h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 34px 0 12px;
+    }
+
+    .article-content figure {
+      margin: 28px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .article-content img {
+      display: block;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 75vh;
+      margin: 0 auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .article-content figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .article-content blockquote {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 24px 0;
+      font-style: italic;
+    }
+
+    .article-content pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin: 24px 0;
+    }
+
+    .article-footer-nav {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .article-content a.post-link {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       7. FOOTER
+       ========================================================================= */
+    footer {
+      padding: 36px 0 56px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      html, body {
+        max-width: 100%;
+        overflow-x: clip;
+      }
+      .container {
+        width: 100%;
+        max-width: 100%;
+      }
+      .hero-grid { grid-template-columns: 1fr; }
+      .page-banner { height: 155px; }
+      .post-item { flex-direction: column; align-items: flex-start; }
+      .post-thumb { width: 100%; height: 150px; }
+      #articleView {
+        padding: 28px 0 64px;
+      }
+      #articleView .article-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 3%;
+      }
+      .article-header-flex {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+      .article-title {
+        font-size: clamp(1.65rem, 6.8vw, 2.15rem);
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .article-lead {
+        text-align: center;
+      }
+      .article-content {
+        width: 100%;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .article-content figure {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+      }
+      .article-content pre {
+        max-width: 100%;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("site-theme");
+        if (saved) {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="container nav-inner">
+      <button class="brand" id="homeBrandBtn" type="button">
+        <span class="brand-sigil" id="brandSigil"></span>
+        <span id="brandTitle">Slate &amp; Signal</span>
+      </button>
+      <nav>
+        <a href="#projects" id="navProjects">Projects</a>
+        <a href="#writing" id="navWriting">Writing</a>
+        <a href="https://github.com/av-16" id="navGithub" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch theme">☀ Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- FULL-WIDTH TOP BANNER WITH BOTTOM FADE -->
+  <div class="page-banner" id="pageBanner">
+    <svg class="banner-pattern" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="circuitGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="0.8"/>
+          <circle cx="0" cy="0" r="2.2" fill="#ffffff"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="200" fill="url(#circuitGrid)" />
+      <path d="M0,145 Q200,90 400,140 T800,115 L800,200 L0,200 Z" fill="#ffffff" fill-opacity="0.16"/>
+    </svg>
+    <span class="banner-caption" id="bannerCaption"></span>
+  </div>
+
+  <!-- VIEW 1: PORTFOLIO & BLOG INDEX -->
+  <main id="homeView" class="container">
+    <div class="hero-wrap">
+      <div class="avatar-badge" id="avatarBadge">AV</div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="status-line" id="statusLine"></div>
+          <h1 id="heroHeading"></h1>
+          <p class="hero-bio" id="heroBio"></p>
+          <div class="hero-links" id="heroLinks"></div>
+        </div>
+
+        <!-- Lissajous Harmonic Curve Card -->
+        <div class="lissajous-card">
+          <div class="lissajous-top">
+            <span>Harmonic Crest</span>
+            <button type="button" class="mini-btn" id="spinToggleBtn">Pause</button>
+          </div>
+          <div class="lissajous-stage">
+            <div class="lissajous-gimbal" id="sandboxGimbal">
+              <div id="sandboxSvg"></div>
+            </div>
+          </div>
+          <div class="lissajous-readout" id="sandboxReadout">RATIO 4:5 // δ 045°</div>
+          <div class="lissajous-label" id="lissajousCaption">x = sin(at + δ), y = sin(bt)</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Projects</h2>
+        <span class="section-sub">01 // WORKBENCH</span>
+      </div>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <section id="writing" style="border-bottom: none;">
+      <div class="section-header">
+        <h2 class="section-title">Notes &amp; Writing</h2>
+        <span class="section-sub">02 // LOGBOOK</span>
+      </div>
+
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="post-list" id="postList"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: FULL-SCREEN ARTICLE READER -->
+  <main id="articleView" class="container">
+    <div class="article-container">
+      <div class="article-topbar">
+        <button class="back-btn" id="backToHomeBtn" type="button">← Back to Portfolio</button>
+        <span class="post-meta" id="articleMeta" style="margin:0;"></span>
+      </div>
+
+      <article id="articleBody"></article>
+
+      <div class="article-footer-nav" id="articleFooterNav"></div>
+    </div>
+  </main>
+
+  <footer class="container">
+    <span id="footerLeft"></span>
+    <span id="footerRight"></span>
+  </footer>
+
+  <!-- =========================================================================
+       ★ EASY EDIT ZONE: ONLY EDIT THIS SECTION TO UPDATE YOUR ENTIRE WEBSITE ★
+       ========================================================================= -->
+  <script>
+    const SITE = {
+      // 1. APPEARANCE & THEME
+      // Options: "slate-light", "slate-dark", "aether-forest", "parchment"
+      theme: "foxed-manuscript",
+      siteName: "Folio",
+      lissajousSeed: "Folio",
+
+      // 2. PROFILE & BANNER
+      profile: {
+        avatarText: "AV",
+        avatarImage: "https://avatars.githubusercontent.com/u/162603867?v=4",
+        bannerImage: "./images/banner.jpg",
+        bannerCaption: "10.52° N • LAB & NOTEBOOK",
+        tags: ["Student", "Electronics & Code"],
+        heading: "Hi, I’m Adwaith.",
+        bio: "I’m a student tinkering with microcontrollers, writing software, and keeping an open logbook of builds, experiments, and half-baked ideas.",
+        githubUrl: "https://github.com/av-16",
+        links: [
+          { label: "Read Field Notes ↓", url: "#writing", primary: true },
+          { label: "GitHub (@av-16) ↗", url: "https://github.com/av-16", external: true },
+          //{ label: "Email", url: "mailto:hello@example.com" }
+        ],
+        footerNote: "Adwaith • Built & hosted on GitHub Pages"
+      },
+
+      // 3. PROJECTS
+      projects: [
+
+        {
+          year: "2026",
+          status: "Software",
+          title: "Spotui",
+          description: "A terminal music player. Still in development..",
+          tags: ["C", "CLI"],
+          linkText: "View on GitHub ↗",
+          linkUrl: "https://github.com/av-16/spotui"
+        }
+      ],
+
+      // 4. BLOG POSTS
+      posts: [
+        
+        {
+          slug: "555-timer-astable",
+          date: "Oct 17, 2026",
+          category: "Electronics",
+          readTime: "2 min read",
+          title: "Making A Square Wave Using 555 Timer IC",
+          summary: "Creating a astable oscillating signal using 555 timer IC.",
+          coverImage: "./images/555-timer-astable.png",
+          content: `
+
+## What is 555 timer IC?
+
+It is an integrated circuit with 8 pins that generates accurate time delays, pulses, and oscillations in electronic circuits.
+
+![Diagram](./images/555-timer-astable-ic.png)
+
+## Astable Mode
+
+It is a configuration in which the IC is continuously changing states between HIGH (ON) and LOW (OFF).
+
+![Square Wave](./images/555-timer-astable-square-wave.jpg)
+
+## Circuit Diagram
+
+![Circuit Diagram](./images/555-timer-astable-circuit.png)
+
+Here the important components are R1, R2 and C and their value determine the timing.
+
+The capacitor charges through path involving R1 - R2 - Vcc and this time period marks the HIGH.
+
+> Note: The capacitor voltage goes from ⅓Vcc to ⅔Vcc during charging cycle.
+\`\`\`
+Time High = 0.693 × ( R1 + R2 ) × C
+\`\`\`
+Then capacitor discharges through path involving R2 - Pin(7) and this time period marks the LOW.
+
+> Note: The capacitor voltage goes from ⅔Vcc to ⅓Vcc during discharging cycle.
+\`\`\`
+Time Low = 0.693 × R2 × C
+\`\`\`
+
+## Time Period (T)
+\`\`\`
+T = Time High + Time Low
+
+T = 0.693 × ( R1 + 2×R2 ) × C
+\`\`\`
+
+## Duty Cycle (D)
+
+It is the ratio of Time High to the Time Period.
+
+> Note: Since Time High will always be greater than Time Low ( R1 > 0 ), Duty Cycle will always be greater than 50%.
+
+## My Circuit
+
+I had done one modification. I added 2 LEDs. One lights on during HIGH while other during LOW.
+
+![Final](./images/555-timer-astable-final.gif) 
+ 
+Click to run the simulation [TinkerCad](https://www.tinkercad.com/things/dG91tqPFoOl-555-astable?sharecode=1wOIFKajXX78u9p6iTomS0vgJCJDm8wgpanKKPThoBs)
+
+          `
+        }
+      ]
+    };
+
+    /* =========================================================================
+       INTERNAL RENDERING ENGINE
+       ========================================================================= */
+    const THEMES = ["aether-forest","foxed-manuscript"];
+    const THEME_LABELS = {
+      //"slate-light": "☀ Light",
+      //"slate-dark": "☾ Dark",
+      "aether-forest": "🌲 Forest",
+      //"parchment": "📜 Paper",
+      "foxed-manuscript": "📜 Paper"
+    };
+
+    function escapeHTML(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function applyTheme(themeName) {
+      const valid = THEMES.includes(themeName) ? themeName : SITE.theme;
+      document.documentElement.setAttribute("data-theme", valid);
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.textContent = THEME_LABELS[valid] || "Theme";
+      try {
+        localStorage.setItem("site-theme", valid);
+      } catch (e) {}
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      const current = document.documentElement.getAttribute("data-theme") || SITE.theme;
+      const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+      applyTheme(next);
+    });
+
+    (function initTheme() {
+      let initial = SITE.theme;
+      try {
+        const saved = localStorage.getItem("site-theme");
+        if (saved && THEMES.includes(saved)) initial = saved;
+      } catch (e) {}
+      applyTheme(initial);
+    })();
+
+    function hashString(str) {
+      let h = 2166136261 >>> 0;
+      const clean = (str || "Folio").trim().toLowerCase();
+      for (let i = 0; i < clean.length; i++) {
+        h ^= clean.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    const RATIO_PAIRS = [
+      [1, 2], [2, 3], [3, 4], [3, 5], [4, 5],
+      [5, 6], [4, 7], [5, 7], [2, 5], [3, 7]
+    ];
+    const PHASE_ANGLES = [0, 30, 45, 60, 90, 120, 135];
+
+    function getHarmonicParams(seedText) {
+      const text = (seedText || "").trim() || "Folio";
+      const h = hashString(text);
+      const [a, b] = RATIO_PAIRS[h % RATIO_PAIRS.length];
+      const deg = PHASE_ANGLES[(h >>> 4) % PHASE_ANGLES.length];
+      return { a, b, deg, rad: (deg * Math.PI) / 180 };
+    }
+
+    function createLissajousSVG(seedText, size = 48, strokeWidth = 2, customRad = null) {
+      const { a, b, rad } = getHarmonicParams(seedText);
+      const effectiveRad = customRad !== null ? customRad : rad;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size * 0.38;
+      const steps = 220;
+      let d = "";
+
+      for (let i = 0; i <= steps; i++) {
+        const t = (i / steps) * Math.PI * 2;
+        const x = cx + r * Math.sin(a * t + effectiveRad);
+        const y = cy + r * Math.sin(b * t);
+        d += (i === 0 ? "M " : " L ") + x.toFixed(2) + " " + y.toFixed(2);
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none" aria-hidden="true">
+          <circle cx="${cx}" cy="${cy}" r="${(size * 0.44).toFixed(1)}" stroke="var(--border)" stroke-width="0.75" stroke-dasharray="2 2" />
+          <path d="${d}" stroke="var(--accent)" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    }
+
+    const sandboxSvg = document.getElementById("sandboxSvg");
+    const sandboxGimbal = document.getElementById("sandboxGimbal");
+    const sandboxReadout = document.getElementById("sandboxReadout");
+    const spinToggleBtn = document.getElementById("spinToggleBtn");
+
+    let isOscillating = true;
+    let animPhase = 0;
+    let lastTimestamp = null;
+
+    function renderSandboxFrame(phaseOffset = 0, tiltX = 0, tiltY = 0) {
+      const seed = SITE.lissajousSeed || SITE.siteName;
+      const { a, b, deg, rad } = getHarmonicParams(seed);
+      const liveRad = rad + phaseOffset;
+      const liveDeg = Math.round((((deg + (phaseOffset * 180) / Math.PI) % 360) + 360) % 360);
+
+      sandboxSvg.innerHTML = createLissajousSVG(seed, 138, 2.2, liveRad);
+      sandboxReadout.textContent = `RATIO ${a}:${b} // δ ${String(liveDeg).padStart(3, "0")}°`;
+      sandboxGimbal.style.transform = `rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg)`;
+    }
+
+    function animateOscilloscope(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+
+      if (isOscillating) {
+        animPhase += dt * 1.1;
+        renderSandboxFrame(
+          Math.sin(animPhase) * (Math.PI * 0.5),
+          Math.sin(animPhase * 0.85) * 20,
+          Math.cos(animPhase * 0.7) * 24
+        );
+      }
+      requestAnimationFrame(animateOscilloscope);
+    }
+
+    spinToggleBtn.addEventListener("click", function () {
+      isOscillating = !isOscillating;
+      if (isOscillating) {
+        lastTimestamp = null;
+        spinToggleBtn.textContent = "Pause";
+      } else {
+        spinToggleBtn.textContent = "Resume";
+        renderSandboxFrame(0, 0, 0);
+      }
+    });
+
+    function formatInlineLinks(escapedText) {
+      return escapedText.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, rawUrl) {
+        const unescapedUrl = rawUrl
+          .replace(/&amp;/g, "&")
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'");
+
+        const isSafeUrl =
+          /^(https?:\/\/|\/|\.\/|\.\.\/|#)/i.test(unescapedUrl) &&
+          !/^javascript:/i.test(unescapedUrl.trim());
+
+        if (!isSafeUrl) {
+          return `[${label}](${rawUrl})`;
+        }
+
+        const isExternal = /^https?:\/\//i.test(unescapedUrl);
+        const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `<a href="${escapeHTML(unescapedUrl)}" class="post-link"${attrs}>${label}</a>`;
+      });
+    }
+
+    function parseContentToHTML(rawContent) {
+      if (!rawContent) return "";
+      const text = rawContent.trim();
+      const parts = text.split(/(```[\s\S]*?```)/g);
+      let html = "";
+
+      parts.forEach(part => {
+        if (part.startsWith("```") && part.endsWith("```")) {
+          const codeBody = part.slice(3, -3).replace(/^\n+|\n+$/g, "");
+          html += `<pre><code>${escapeHTML(codeBody)}</code></pre>`;
+          return;
+        }
+
+        const blocks = part.split(/\n\s*\n/);
+        blocks.forEach(block => {
+          const line = block.trim();
+          if (!line) return;
+
+          const imgMatch = line.match(/^!\[(.*?)\]\((.*?)\)$/);
+          if (imgMatch) {
+            const cap = imgMatch[1] ? `<figcaption>${escapeHTML(imgMatch[1])}</figcaption>` : "";
+            html += `<figure><img src="${escapeHTML(imgMatch[2])}" alt="${escapeHTML(imgMatch[1] || "Blog image")}">${cap}</figure>`;
+          } else if (line.startsWith("## ")) {
+            html += `<h2>${escapeHTML(line.replace(/^##\s+/, ""))}</h2>`;
+          } else if (line.startsWith("> ")) {
+            html += `<blockquote>${escapeHTML(line.replace(/^>\s+/, ""))}</blockquote>`;
+          } else {
+            html += `<p>${formatInlineLinks(escapeHTML(line)).replace(/\n/g, "<br>")}</p>`;
+          }
+        });
+      });
+
+      return html;
+    }
+
+    let activeCategory = "All";
+
+    function renderSite() {
+      const p = SITE.profile;
+      document.title = `${SITE.siteName} — ${p.heading.replace(/^Hi,\s*I’m\s*/i, "").replace(/\.$/, "")}`;
+      document.getElementById("brandTitle").textContent = SITE.siteName;
+      document.getElementById("footerRight").textContent = SITE.siteName;
+      document.getElementById("footerLeft").textContent = p.footerNote;
+      document.getElementById("navGithub").href = p.githubUrl;
+      document.getElementById("brandSigil").innerHTML = createLissajousSVG(SITE.lissajousSeed || SITE.siteName, 22, 1.8);
+
+      const pageBanner = document.getElementById("pageBanner");
+      pageBanner.style.backgroundImage = p.bannerImage ? `url('${p.bannerImage}')` : "";
+      const bannerCaption = document.getElementById("bannerCaption");
+      bannerCaption.textContent = p.bannerCaption || "";
+      bannerCaption.style.display = p.bannerCaption ? "inline-block" : "none";
+
+      const avatarBadge = document.getElementById("avatarBadge");
+      avatarBadge.innerHTML = p.avatarImage
+        ? `<img src="${escapeHTML(p.avatarImage)}" alt="Profile avatar" />`
+        : escapeHTML(p.avatarText);
+
+      document.getElementById("statusLine").innerHTML = p.tags
+        .map(t => `<span>${escapeHTML(t)}</span>`)
+        .join("<span>•</span>");
+      document.getElementById("heroHeading").textContent = p.heading;
+      document.getElementById("heroBio").textContent = p.bio;
+      document.getElementById("heroLinks").innerHTML = p.links
+        .map(link => {
+          const cls = link.primary ? "btn btn-primary" : "btn btn-secondary";
+          const target = link.external ? ' target="_blank" rel="noopener"' : "";
+          return `<a href="${escapeHTML(link.url)}" class="${cls}"${target}>${escapeHTML(link.label)}</a>`;
+        })
+        .join("");
+
+      document.getElementById("projectGrid").innerHTML = SITE.projects
+        .map(proj => `
+          <div class="project-card">
+            <div>
+              <div class="project-top">
+                <span>${escapeHTML(proj.status)}</span>
+                <span>${escapeHTML(proj.year)}</span>
+              </div>
+              <div class="project-crest-row">
+                <div class="crest-badge">${createLissajousSVG(proj.title, 36, 1.8)}</div>
+                <h3>${escapeHTML(proj.title)}</h3>
+              </div>
+              <p>${escapeHTML(proj.description)}</p>
+            </div>
+            <div class="project-footer">
+              <div class="tags">
+                ${proj.tags.map(t => `<span class="tag">${escapeHTML(t)}</span>`).join("")}
+              </div>
+              <a href="${escapeHTML(proj.linkUrl)}" target="_blank" rel="noopener" class="project-link">${escapeHTML(proj.linkText)}</a>
+            </div>
+          </div>
+        `)
+        .join("");
+
+      const categories = ["All", ...new Set(SITE.posts.map(post => post.category))];
+      if (!categories.includes(activeCategory)) activeCategory = "All";
+      document.getElementById("filterBar").innerHTML = categories
+        .map(cat => `<button class="filter-btn ${cat === activeCategory ? "active" : ""}" type="button" data-cat="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`)
+        .join("");
+
+      renderPosts(activeCategory);
+    }
+
+    function renderPosts(category) {
+      activeCategory = category || "All";
+      const filtered = activeCategory === "All"
+        ? SITE.posts
+        : SITE.posts.filter(p => p.category === activeCategory);
+
+      document.getElementById("postList").innerHTML = filtered
+        .map(post => {
+          const { a, b, deg } = getHarmonicParams(post.title);
+          const thumb = post.coverImage
+            ? `<img src="${escapeHTML(post.coverImage)}" alt="${escapeHTML(post.title)}" class="post-thumb" loading="lazy">`
+            : "";
+          return `
+            <button class="post-item" type="button" data-slug="${escapeHTML(post.slug)}">
+              <div class="post-crest">${createLissajousSVG(post.title, 44, 1.8)}</div>
+              <div class="post-item-text">
+                <div class="post-meta">
+                  <span class="post-cat">${escapeHTML(post.category)}</span>
+                  <span>•</span>
+                  <span>${escapeHTML(post.date)}</span>
+                  <span>•</span>
+                  <span>${escapeHTML(post.readTime)}</span>
+                  <span>•</span>
+                  <span>${a}:${b} (δ ${deg}°)</span>
+                </div>
+                <h3>${escapeHTML(post.title)}</h3>
+                <p>${escapeHTML(post.summary)}</p>
+              </div>
+              ${thumb}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("filterBar").addEventListener("click", function (e) {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPosts(btn.getAttribute("data-cat"));
+    });
+
+    document.getElementById("postList").addEventListener("click", function (e) {
+      const card = e.target.closest(".post-item");
+      if (card) openPost(card.getAttribute("data-slug"));
+    });
+
+    const homeView = document.getElementById("homeView");
+    const articleView = document.getElementById("articleView");
+    const articleMeta = document.getElementById("articleMeta");
+    const articleBody = document.getElementById("articleBody");
+    const articleFooterNav = document.getElementById("articleFooterNav");
+
+    function openPost(slug, updateHash = true) {
+      const posts = SITE.posts;
+      const index = posts.findIndex(p => p.slug === slug);
+      if (index === -1) return;
+
+      const post = posts[index];
+      const { a, b, deg } = getHarmonicParams(post.title);
+
+      articleMeta.innerHTML = `
+        <span class="post-cat">${escapeHTML(post.category)}</span>
+        <span>•</span>
+        <span>${escapeHTML(post.date)}</span>
+        <span>•</span>
+        <span>${escapeHTML(post.readTime)}</span>
+        <span>•</span>
+        <span>CREST ${a}:${b} δ ${deg}°</span>
+      `;
+
+      const coverHTML = post.coverImage
+        ? `<figure><img src="${escapeHTML(post.coverImage)}" alt="${escapeHTML(post.title)}" class="article-content"></figure>`
+        : "";
+
+      articleBody.innerHTML = `
+        <div class="article-header-flex">
+          <div class="article-crest-lg">${createLissajousSVG(post.title, 56, 2.1)}</div>
+          <h1 class="article-title">${escapeHTML(post.title)}</h1>
+        </div>
+        <p class="article-lead">${escapeHTML(post.summary)}</p>
+        ${coverHTML}
+        <div class="article-content">${parseContentToHTML(post.content)}</div>
+      `;
+
+      const prevPost = posts[index - 1];
+      const nextPost = posts[index + 1];
+
+      articleFooterNav.innerHTML = `
+        ${prevPost ? `<button class="back-btn" type="button" data-nav-slug="${escapeHTML(prevPost.slug)}">← ${escapeHTML(prevPost.title)}</button>` : "<span></span>"}
+        ${nextPost ? `<button class="back-btn" type="button" data-nav-slug="${escapeHTML(nextPost.slug)}">${escapeHTML(nextPost.title)} →</button>` : "<span></span>"}
+      `;
+
+      homeView.classList.add("hidden");
+      articleView.classList.add("active");
+      document.body.classList.add("viewing-article");
+
+      const htmlEl = document.documentElement;
+      const prevBehavior = htmlEl.style.scrollBehavior;
+      htmlEl.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      document.body.scrollLeft = 0;
+      document.body.scrollTop = 0;
+      htmlEl.scrollLeft = 0;
+      htmlEl.scrollTop = 0;
+      htmlEl.style.scrollBehavior = prevBehavior || "";
+
+      if (updateHash) {
+        history.pushState(null, "", "#post/" + slug);
+      }
+    }
+
+    articleFooterNav.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-nav-slug]");
+      if (btn) openPost(btn.getAttribute("data-nav-slug"));
+    });
+
+    function showHome(scrollToId) {
+      articleView.classList.remove("active");
+      document.body.classList.remove("viewing-article");
+      homeView.classList.remove("hidden");
+      if (window.location.hash.startsWith("#post/")) {
+        history.pushState(null, "", window.location.pathname);
+      }
+      if (scrollToId) {
+        const el = document.getElementById(scrollToId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    document.getElementById("backToHomeBtn").addEventListener("click", () => showHome());
+    document.getElementById("homeBrandBtn").addEventListener("click", () => showHome());
+    document.getElementById("navProjects").addEventListener("click", e => {
+      e.preventDefault();
+      showHome("projects");
+    });
+    document.getElementById("navWriting").addEventListener("click", e => {
+      e.preventDefault();
+      showHome("writing");
+    });
+
+    function handleRoute() {
+      const hash = window.location.hash;
+      if (hash.startsWith("#post/")) {
+        openPost(hash.replace("#post/", ""), false);
+      } else if (articleView.classList.contains("active")) {
+        showHome();
+      }
+    }
+    window.addEventListener("hashchange", handleRoute);
+
+    renderSite();
+    renderSandboxFrame();
+    requestAnimationFrame(animateOscilloscope);
+    handleRoute();
+  </script>
+</body>
+</html>
